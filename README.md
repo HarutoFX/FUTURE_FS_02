@@ -170,7 +170,7 @@ npm run test:e2e
 
 The project includes a [render.yaml](render.yaml) Blueprint that deploys the Express API and built React SPA (`client/dist`) from a single Render Web Service so `HttpOnly` JWT cookies work as first-party same-site cookies.
 
-- **Build Command:** `cd client && npm ci && npm run build && cd ../server && npm ci`
+- **Build Command:** `cd client && npm ci --include=dev && npm run build && cd ../server && npm ci --omit=dev`
 - **Start Command:** `cd server && npm start`
 - **Health Check Path:** `/api/health`
 - **Required Render Environment Variables:**
