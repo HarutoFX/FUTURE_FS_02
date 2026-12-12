@@ -4,6 +4,7 @@ import path from 'node:path';
 import { afterEach, describe, it } from 'node:test';
 import request from 'supertest';
 import { createApp } from '../src/app.js';
+import { getSanitizedMongoTarget } from '../src/config/db.js';
 import { env } from '../src/config/env.js';
 
 describe('Backend Foundation Health & Error Handling', () => {
@@ -47,5 +48,19 @@ describe('Backend Foundation Health & Error Handling', () => {
     const api404Res = await request(prodApp).get('/api/does-not-exist');
     assert.equal(api404Res.status, 404);
     assert.equal(api404Res.body.success, false);
+  });
+
+  it('getSanitizedMongoTarget extracts host and database without exposing credentials', () => {
+    const target = getSanitizedMongoTarget(
+      'mongodb+srv://secret_user:SuperSecretPass!@cluster0.example.mongodb.net/mini_crm?retryWrites=true'
+    );
+    const serialized = JSON.stringify(target);
+
+    assert.equal(target.configured, true);
+    assert.equal(target.host, 'cluster0.example.mongodb.net');
+    assert.equal(target.database, 'mini_crm');
+    assert.equal(target.hasCredentials, true);
+    assert.doesNotMatch(serialized, /secret_user/);
+    assert.doesNotMatch(serialized, /SuperSecretPass/);
   });
 });
