@@ -1,5 +1,4 @@
 import { Menu } from 'lucide-react';
-import { ThemeToggle } from './ThemeToggle';
 
 export const Topbar = ({ title, onOpenMenu, actions }) => {
   return (
@@ -18,10 +17,7 @@ export const Topbar = ({ title, onOpenMenu, actions }) => {
         </h1>
       </div>
 
-      <div className="flex items-center gap-2.5">
-        <ThemeToggle />
-        {actions}
-      </div>
+      {actions ? <div className="flex items-center gap-2">{actions}</div> : null}
     </header>
   );
 };

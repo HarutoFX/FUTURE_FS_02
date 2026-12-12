@@ -24,12 +24,10 @@ import { EmptyState } from '../components/EmptyState';
 import { KpiCard } from '../components/KpiCard';
 import { LoadingState } from '../components/LoadingState';
 import { StatusBadge } from '../components/StatusBadge';
-import { useTheme } from '../hooks/useTheme';
 import { AdminLayout } from '../layouts/AdminLayout';
 import { formatDate } from '../utils/formatters';
 
 export const DashboardPage = () => {
-  const { isDark } = useTheme();
   const [summary, setSummary] = useState(null);
   const [recentLeads, setRecentLeads] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -145,36 +143,33 @@ export const DashboardPage = () => {
                       data={summary.sourceBreakdown}
                       margin={{ top: 8, right: 12, left: -16, bottom: 0 }}
                     >
-                      <CartesianGrid
-                        strokeDasharray="3 3"
-                        stroke={isDark ? '#1e293b' : '#e2e8f0'}
-                      />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#1e293b" />
                       <XAxis
                         dataKey="source"
-                        tick={{ fontSize: 12, fill: isDark ? '#94a3b8' : '#64748b' }}
-                        axisLine={{ stroke: isDark ? '#334155' : '#cbd5e1' }}
+                        tick={{ fontSize: 12, fill: '#94a3b8' }}
+                        axisLine={{ stroke: '#334155' }}
                         tickLine={false}
                       />
                       <YAxis
                         allowDecimals={false}
-                        tick={{ fontSize: 12, fill: isDark ? '#94a3b8' : '#64748b' }}
+                        tick={{ fontSize: 12, fill: '#94a3b8' }}
                         axisLine={false}
                         tickLine={false}
                       />
                       <Tooltip
-                        cursor={{ fill: isDark ? 'rgba(148,163,184,0.08)' : 'rgba(15,23,42,0.04)' }}
+                        cursor={{ fill: 'rgba(148,163,184,0.08)' }}
                         contentStyle={{
                           borderRadius: '8px',
-                          border: `1px solid ${isDark ? '#334155' : '#e2e8f0'}`,
-                          backgroundColor: isDark ? '#0f172a' : '#ffffff',
-                          color: isDark ? '#f1f5f9' : '#0f172a',
+                          border: '1px solid #334155',
+                          backgroundColor: '#0f172a',
+                          color: '#f1f5f9',
                           fontSize: '12px',
                         }}
                       />
                       <Bar
                         dataKey="count"
                         name="Leads"
-                        fill={isDark ? '#38bdf8' : '#0f172a'}
+                        fill="#38bdf8"
                         radius={[6, 6, 0, 0]}
                         maxBarSize={48}
                         isAnimationActive={false}
