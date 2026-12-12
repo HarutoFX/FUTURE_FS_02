@@ -8,7 +8,7 @@ export const AdminLayout = ({ title, actions, children }) => {
   const { admin, logout } = useAuth();
 
   return (
-    <div className="flex min-h-screen bg-slate-50">
+    <div className="flex min-h-screen bg-slate-50 dark:bg-slate-950">
       <Sidebar
         open={sidebarOpen}
         onClose={() => setSidebarOpen(false)}

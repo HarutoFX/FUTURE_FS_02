@@ -9,9 +9,12 @@ const ICONS = {
 };
 
 const STYLES = {
-  success: 'border-emerald-200 bg-white text-slate-900',
-  error: 'border-rose-200 bg-white text-slate-900',
-  info: 'border-slate-200 bg-white text-slate-900',
+  success:
+    'border-emerald-200 bg-white text-slate-900 dark:border-emerald-800 dark:bg-slate-900 dark:text-slate-100',
+  error:
+    'border-rose-200 bg-white text-slate-900 dark:border-rose-800 dark:bg-slate-900 dark:text-slate-100',
+  info:
+    'border-slate-200 bg-white text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100',
 };
 
 const ICON_COLORS = {
