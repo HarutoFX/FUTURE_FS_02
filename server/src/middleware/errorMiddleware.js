@@ -35,16 +35,20 @@ export const errorHandler = (err, _req, res, _next) => {
     message = 'Invalid or expired authentication token';
   }
 
+  if (statusCode >= 500) {
+    console.error('[Server Error]', err);
+    if (env.isProduction && !err.isOperational) {
+      message = 'Internal server error';
+      details = null;
+    }
+  }
+
   const response = {
     success: false,
     message,
     ...(details ? { details } : {}),
     ...(!env.isProduction && statusCode >= 500 ? { stack: err.stack } : {}),
   };
-
-  if (statusCode >= 500) {
-    console.error('[Server Error]', err);
-  }
 
   res.status(statusCode).json(response);
 };

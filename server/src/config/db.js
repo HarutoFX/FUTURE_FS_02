@@ -12,6 +12,10 @@ export const connectDatabase = async (uri) => {
 
   mongoose.set('strictQuery', true);
 
+  mongoose.connection.on('error', (err) => {
+    console.error('[MongoDB Error]', err.message);
+  });
+
   const connection = await mongoose.connect(uri, {
     serverSelectionTimeoutMS: 10000,
   });

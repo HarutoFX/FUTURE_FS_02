@@ -5,6 +5,10 @@ import helmet from 'helmet';
 import { getDatabaseStatus } from './config/db.js';
 import { env } from './config/env.js';
 import { errorHandler, notFoundHandler } from './middleware/errorMiddleware.js';
+import { sanitizeInputs } from './middleware/sanitizeMiddleware.js';
+import analyticsRoutes from './routes/analyticsRoutes.js';
+import authRoutes from './routes/authRoutes.js';
+import leadRoutes from './routes/leadRoutes.js';
 
 export const createApp = () => {
   const app = express();
@@ -21,6 +25,7 @@ export const createApp = () => {
   app.use(express.json({ limit: '100kb' }));
   app.use(express.urlencoded({ extended: true, limit: '100kb' }));
   app.use(cookieParser());
+  app.use(sanitizeInputs);
 
   app.get('/api/health', (_req, res) => {
     res.status(200).json({
@@ -31,6 +36,10 @@ export const createApp = () => {
       timestamp: new Date().toISOString(),
     });
   });
+
+  app.use('/api/auth', authRoutes);
+  app.use('/api/leads', leadRoutes);
+  app.use('/api/analytics', analyticsRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
