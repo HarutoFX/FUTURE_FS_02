@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express from 'express';
@@ -40,6 +43,21 @@ export const createApp = () => {
   app.use('/api/auth', authRoutes);
   app.use('/api/leads', leadRoutes);
   app.use('/api/analytics', analyticsRoutes);
+
+  app.use('/api', notFoundHandler);
+
+  const clientDistPath = path.resolve(
+    path.dirname(fileURLToPath(import.meta.url)),
+    '../../client/dist'
+  );
+  const clientIndexPath = path.join(clientDistPath, 'index.html');
+
+  if (env.isProduction && env.serveClient && fs.existsSync(clientIndexPath)) {
+    app.use(express.static(clientDistPath));
+    app.get('*', (_req, res) => {
+      res.sendFile(clientIndexPath);
+    });
+  }
 
   app.use(notFoundHandler);
   app.use(errorHandler);

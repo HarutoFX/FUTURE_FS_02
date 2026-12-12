@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: future-fs-02-mini-crm
+    runtime: node
+    plan: free
+    buildCommand: cd client && npm ci && npm run build && cd ../server && npm ci
+    startCommand: cd server && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: COOKIE_NAME
+        value: crm_token
+      - key: COOKIE_SAME_SITE
+        value: lax
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: SERVE_CLIENT
+        value: "true"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false

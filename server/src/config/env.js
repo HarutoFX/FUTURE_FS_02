@@ -15,7 +15,12 @@ export const env = {
   jwtSecret: process.env.JWT_SECRET || '',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
   cookieName: process.env.COOKIE_NAME || 'crm_token',
-  clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
+  cookieSameSite: process.env.COOKIE_SAME_SITE || 'lax',
+  clientOrigin:
+    process.env.CLIENT_ORIGIN ||
+    process.env.RENDER_EXTERNAL_URL ||
+    'http://localhost:5173',
+  serveClient: process.env.SERVE_CLIENT !== 'false',
   adminName: process.env.ADMIN_NAME || 'Admin User',
   adminEmail: process.env.ADMIN_EMAIL || '',
   adminPassword: process.env.ADMIN_PASSWORD || '',

@@ -163,3 +163,24 @@ npm run test:e2e
 - [Desktop Leads Table](docs/screenshots/leads-desktop.png)
 - [Mobile Leads View](docs/screenshots/leads-mobile.png)
 - [Public Contact Form](docs/screenshots/contact-desktop.png)
+
+---
+
+## Deployment on Render (Single Web Service)
+
+The project includes a [render.yaml](render.yaml) Blueprint that deploys the Express API and built React SPA (`client/dist`) from a single Render Web Service so `HttpOnly` JWT cookies work as first-party same-site cookies.
+
+- **Build Command:** `cd client && npm ci && npm run build && cd ../server && npm ci`
+- **Start Command:** `cd server && npm start`
+- **Health Check Path:** `/api/health`
+- **Required Render Environment Variables:**
+  - `NODE_ENV=production`
+  - `MONGODB_URI` (your MongoDB Atlas `mini_crm` connection string)
+  - `JWT_SECRET` (32+ char random secret)
+  - `COOKIE_NAME=crm_token`
+  - `COOKIE_SAME_SITE=lax`
+  - `JWT_EXPIRES_IN=7d`
+  - `SERVE_CLIENT=true`
+  - `CLIENT_ORIGIN` (optional — automatically defaults to Render's `RENDER_EXTERNAL_URL`)
+- **MongoDB Atlas Network Access:** Add Render's outbound IPs or `0.0.0.0/0` in **Atlas → Security → Network Access** so the deployed Render service can connect to `Cluster0`.
+
